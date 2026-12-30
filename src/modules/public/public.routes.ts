@@ -154,7 +154,7 @@ export function createPublicRouter(
       if (result.customerAccessToken) {
         res.cookie(`ro_order_${result.order.id}`, result.customerAccessToken, {
           httpOnly: true,
-          sameSite: "lax",
+          sameSite: env.NODE_ENV === "production" ? "none" : "lax",
           secure: env.NODE_ENV === "production",
           path: "/",
           maxAge: 24 * 60 * 60 * 1000,
